@@ -1,0 +1,153 @@
+BOOKMYSHOW MOVIE TICKET BOOKING — Class 11   (1-hour exercise)
+================================================================
+/*
+Movie - (title, desc, id)
+
+*/
+PROBLEM STATEMENT
+-----------------
+Design a small movie-ticket booking app (think: BookMyShow) that lets a user
+book seats for a show, optionally add extras (snack combo, parking pass), pay
+through their preferred payment method, and get notified across multiple
+channels (email + SMS) when the booking is confirmed.
+
+Your design should make it EASY to:
+   - add a new payment method later, OR
+   - add a new notification channel later, OR
+   - add a new add-on later,
+without having to modify the existing classes.
+
+
+REQUIREMENTS
+------------
+1. The system has a small show catalogue (Movie + Show).
+
+2. A booking is for ONE show and ONE OR MORE seats.
+
+3. Three seat categories with different prices:
+       Regular   Rs. 200
+       Premium   Rs. 350
+       Recliner  Rs. 600
+
+4. The user may attach OPTIONAL extras to a booking — Snack Combo (Rs. 350),
+   Parking Pass (Rs. 60) — and ANY combination must work
+   (just snack, just parking, both, or neither).
+   The total price AND the description shown to the user must reflect every
+   extra that was attached.
+
+5. The user picks ONE payment method per booking — UPI or Credit Card.
+   The booking class must NOT contain if/else logic over the payment type;
+   adding a new payment method later (e.g. NetBanking) should not require
+   editing the booking class.
+
+6. When the booking moves through its lifecycle:
+       INITIATED  ->  CONFIRMED          (seats held AND payment succeeded)
+       INITIATED  ->  FAILED             (seats held but payment declined)
+       INITIATED  ->  SEATS_UNAVAILABLE  (a seat was already booked by someone else)
+   every notifier registered on the booking (email + SMS) must receive the
+   new state automatically. The booking should not need to know which
+   notifiers exist.
+
+7. EXTENDED REQUIREMENT — seat inventory + concurrency safety.
+   A Show is not just a movie + theater + time — it owns a fixed layout of
+   seats and must know which of them are already booked. Two requirements
+   follow from that:
+       a. No seat can ever be double-booked. If a booking asks for a seat
+          that's already taken, it must fail with SEATS_UNAVAILABLE and
+          payment must NEVER be attempted for it.
+       b. This must hold even when two bookings for the SAME seat are being
+          processed AT THE SAME TIME (e.g. two users tap "book" within the
+          same second). Whichever one wins, the other must be told the seat
+          is gone — never both confirmed, never both rejected.
+   This is not a Strategy/Observer/Decorator concern — it's a shared mutable
+   resource (which seats are booked) being touched by concurrent callers, so
+   it needs its own read/write discipline. See CLASS_DIAGRAM.txt section 4
+   for how to reason through it.
+
+
+SAMPLE USAGE  (this is what client code should look like)
+---------------------------------------------------------
+
+   // 1. Catalogue — a Show now owns its seat layout
+   Movie movie = new Movie("Interstellar", "English", 169);
+   List<Seat> layout = List.of(
+           new Seat("A", 1, SeatType.PREMIUM),
+           new Seat("A", 2, SeatType.PREMIUM),
+           new Seat("D", 1, SeatType.REGULAR));
+   Show  show  = new Show("SHOW01", movie, "PVR Forum",
+                          "2026-05-20 19:30", 200.0, layout);
+
+   // 2. Pick seats FROM the show's live inventory — never invent a Seat
+   //    out of thin air, or you could "book" a seat that isn't real or
+   //    is already taken.
+   List<Seat> seats = show.getAvailableSeats().stream()
+           .filter(s -> s.getType() == SeatType.PREMIUM)
+           .limit(2)
+           .collect(Collectors.toList());
+
+   // 3. Build the priced item — base seats + any extras the user wants
+   BookableItem item = new BasicBookingItem(seats);
+   item = new SnackComboExtra(item);     //  + Rs. 350
+   item = new ParkingExtra(item);        //  + Rs.  60
+
+   // 4. Build the booking and register notifiers
+   Booking booking = new Booking("BMS001", "Alice", show, item,
+                                 new UpiPaymentStrategy("alice@upi"));
+   booking.addObserver(new EmailNotifier("alice@example.com"));
+   booking.addObserver(new SmsNotifier("+91-99999-12345"));
+
+   // 5. Process — reserves the seats, pays, then marks CONFIRMED /
+   //    FAILED / SEATS_UNAVAILABLE (firing notifications either way)
+   new BookingManager().process(booking);
+
+
+SUGGESTED PLAN  (~75-90 min with the extended requirement; ~60 min without)
+----------------------------------------------------------------------------
+   ~ 5 min   read this problem statement
+   ~ 5 min   sketch your class structure on paper
+   ~10 min   create enums + Movie + Show + Seat
+   ~10 min   payment hierarchy (interface + 2 implementations)
+   ~10 min   notification hierarchy (interface + 2 implementations)
+   ~15 min   add-ons / priced item hierarchy
+              (interface + base seat item + abstract wrapper + 2 add-ons)
+   ~10 min   Booking + BookingManager + main demo
+   ~15 min   EXTENDED: seat inventory on Show + thread-safe reserve/release,
+              wire BookingManager to reserve before paying and release on
+              a declined payment
+   ~ 5 min   compile, run, verify the output — including a 2-thread race
+              for the same seat
+
+
+DESIGN PRINCIPLES TO HIT  (we covered these in class6)
+------------------------------------------------------
+SRP  — Each class should have ONE job.
+       e.g. a notifier just notifies, an add-on just adds one extra.
+
+OCP  — Open for extension, CLOSED for modification.
+       Adding a new payment method, channel, or add-on must NOT require
+       editing existing classes — only adding new ones.
+
+LSP  — Subclasses should be substitutable for their parent / interface
+       without breaking the caller.
+
+ISP  — Keep interfaces small and focused — don't force implementers to
+       carry methods they don't need.
+
+DIP  — Booking should depend on the ABSTRACTIONS (interfaces), not on
+       the concrete classes.
+
+
+WHAT WE'LL LOOK FOR
+-------------------
+   ✓ Code compiles and the main demo runs end-to-end.
+   ✓ Adding a new payment method or notifier doesn't touch Booking.
+   ✓ Add-ons stack in any order without subclass explosion
+       (no "BookingWithSnack", "BookingWithParking", "BookingWithBoth" etc.).
+   ✓ Booking does not contain if/else over payment types.
+   ✓ Booking does not directly reference EmailNotifier / SmsNotifier.
+   ✓ Each class has a single, clear responsibility.
+   ✓ A seat that's already booked can never be booked again — even when two
+       bookings for it are processed on different threads at the same time.
+   ✓ Payment is never attempted for a seat that couldn't be reserved.
+   ✓ A declined payment releases the seats it was holding (they go back on
+       sale) instead of leaving them stuck as booked forever.

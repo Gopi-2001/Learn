@@ -1,0 +1,222 @@
+CLASS DIAGRAM — Splitwise Expense Tracker  (Class 13)
+======================================================
+
+LEGEND:  △  = inheritance (extends)        ◇  = aggregation (has-a, weak)
+         ▲  = realization  (implements)    ◆  = composition  (has-a, strong)
+         ─→ = uses / dependency            ──◇ = held by reference (collection)
+
+
+1.  STRATEGY  PATTERN  ─  Expense Splitting
+─────────────────────────────────────────────────────────────────────────────
+
+    ┌───────────────────────────────────────────────────────┐
+    │                    SplitStrategy                      │  (interface)
+    ├───────────────────────────────────────────────────────┤
+    │ + calculateShares(amount, members) : Map<User,Double> │
+    └───────────────────────────────────────────────────────┘
+                             ▲
+              ┌──────────────┼──────────────┐
+              │              │              │
+    ┌─────────────────┐ ┌───────────────┐ ┌──────────────────────┐
+    │  EqualSplit     │ │  ExactSplit   │ │  PercentageSplit     │
+    │  Strategy       │ │  Strategy     │ │  Strategy            │
+    ├─────────────────┤ ├───────────────┤ ├──────────────────────┤
+    │ (no extra state)│ │ - exactShares │ │ - percentages        │
+    │ divides equally │ │   Map<U,Dbl>  │ │   Map<U,Dbl>         │
+    └─────────────────┘ └───────────────┘ └──────────────────────┘
+
+    ExpenseManager always calls SplitStrategy.calculateShares() — never
+    EqualSplitStrategy or ExactSplitStrategy directly.  (DIP)
+    New split type = ONE new class, nothing else changes.  (OCP)
+
+
+2.  FACTORY  PATTERN  ─  Strategy Creation
+─────────────────────────────────────────────────────────────────────────────
+
+    ┌────────────────────────────────────────────────────────────┐
+    │                   SplitStrategyFactory                     │
+    ├────────────────────────────────────────────────────────────┤
+    │ + createEqual()                      : SplitStrategy       │
+    │ + createExact(shares)                : SplitStrategy       │
+    │ + createPercentage(pcts)             : SplitStrategy       │
+    └────────────────────────────────────────────────────────────┘
+           │ returns ──→ Equal / Exact / Percentage Strategy
+
+    Callers never say `new EqualSplitStrategy()`.
+    Adding a new split type = one new factory method + one new class.  (OCP)
+
+
+3.  OBSERVER  PATTERN  ─  Expense Notifications
+─────────────────────────────────────────────────────────────────────────────
+
+    ┌──────────────────────────────────────┐
+    │               Group                  │  (Subject)
+    ├──────────────────────────────────────┤
+    │ - members  : List<User>              │
+    │ - expenses : List<Expense>           │
+    │ - observers: List<GroupObserver>     │ ──◇ many
+    ├──────────────────────────────────────┤
+    │ + addObserver(o)                     │
+    │ + removeObserver(o)                  │
+    │ + addExpense(e)                      │ ── triggers notifyObservers()
+    │ - notifyObservers(e)                 │
+    └──────────────────────────────────────┘
+                       │  notifies
+                       ▼
+    ┌──────────────────────────────────────┐
+    │          GroupObserver               │  (interface)
+    ├──────────────────────────────────────┤
+    │ + onExpenseAdded(group, expense)     │
+    └──────────────────────────────────────┘
+                       ▲
+          ┌────────────┼────────────┐
+          │            │            │
+    ┌──────────────┐ ┌───────────┐ ┌──────────────┐
+    │  AppNotif-   │ │  Email-   │ │  Activity    │
+    │  ication-    │ │  Notif-   │ │  Logger      │
+    │  Observer    │ │  icaton-  │ │              │
+    │              │ │  Observer │ │              │
+    └──────────────┘ └───────────┘ └──────────────┘
+
+    Each observer owns ONE notification channel.  (SRP)
+    Group has no reference to the concrete observer classes.  (DIP)
+    New channel = one new class + one addObserver() call.  (OCP)
+
+
+4.  SINGLETON  PATTERN  ─  ExpenseManager
+─────────────────────────────────────────────────────────────────────────────
+
+    ┌────────────────────────────────────────────────────────────┐
+    │                    ExpenseManager                          │
+    ├────────────────────────────────────────────────────────────┤
+    │ - static instance : ExpenseManager                         │
+    │ - users  : Map<String, User>                               │
+    │ - groups : Map<String, Group>                              │
+    ├────────────────────────────────────────────────────────────┤
+    │ - ExpenseManager()          (private constructor)          │
+    │ + getInstance()             (synchronized, static)         │
+    │ + createUser(name, email)   : User                         │
+    │ + createGroup(name)         : Group                        │
+    │ + addExpense(group, desc,                                  │
+    │              amount, paidBy,                               │
+    │              strategy)      : Expense                      │
+    └────────────────────────────────────────────────────────────┘
+
+    ExpenseManager.addExpense() orchestrates:
+        1. Calls strategy.calculateShares()          ─── STRATEGY runs
+        2. Builds the Expense with computed shares
+        3. Calls group.addExpense(expense)           ─── OBSERVER fires
+
+
+5.  HOW THE PIECES FIT TOGETHER
+─────────────────────────────────────────────────────────────────────────────
+
+    ┌──────────────────────────────────────────────────────────┐
+    │                     Expense                              │
+    ├──────────────────────────────────────────────────────────┤
+    │ - expenseId   : String                                   │
+    │ - description : String                                   │
+    │ - amount      : double                                   │
+    │ - paidBy      : User                                     │
+    │ - shares      : Map<User, Double>  ◆── pre-computed      │
+    └──────────────────────────────────────────────────────────┘
+
+    User ──◇── Group ──◆── Expense
+                │              │
+         observers        shares (from Strategy)
+       (GroupObserver)
+
+
+6.  COMPLETE FLOW IN ONE LOOK
+─────────────────────────────────────────────────────────────────────────────
+
+   1. ExpenseManager.getInstance()                 .....  SINGLETON
+   2. manager.createUser() / createGroup()         .....  SINGLETON manages state
+   3. SplitStrategyFactory.createEqual()           .....  FACTORY picks strategy
+   4. manager.addExpense(group, ..., strategy)
+        ├─ strategy.calculateShares(amount, members) ...  STRATEGY runs
+        └─ group.addExpense(expense)
+             └─ notifyObservers(expense)           .....  OBSERVER fires
+   5. new BalanceCalculator().printBalances(group)  .....  reads stored shares
+
+
+7.  BALANCE CALCULATOR
+─────────────────────────────────────────────────────────────────────────────
+
+    Algorithm (SRP — its only job is computing balances):
+        For each expense:
+          1. payer's balance  += full amount  (they fronted the cash)
+          2. each member's balance -= their share (everyone owes their portion)
+
+        Net result per member:
+          Positive → group owes them (overpaid)
+          Negative → they owe the group (underpaid)
+
+    Example — Goa Trip  (Rs. 3000 hotel, paid by Alice, 3 equal shares):
+        Alice:  +3000 (paid)  -1000 (her share)  = +2000  ✓
+        Bob:    +0    (paid)  -1000 (his share)  = -1000  ✓
+        Carol:  +0    (paid)  -1000 (her share)  = -1000  ✓
+
+
+DESIGN PRINCIPLES DEMONSTRATED
+─────────────────────────────────────────────────────────────────────────────
+
+✓ Single Responsibility (SRP)
+   - SplitStrategy: only computes shares.
+   - GroupObserver: only handles one notification channel.
+   - BalanceCalculator: only computes balances.
+   - Group: only manages members, expenses, and observer list.
+
+✓ Open / Closed (OCP)
+   - New split type    = one new strategy class + one factory method.
+   - New notification  = one new observer class + one addObserver() call.
+   - No existing class needs editing.
+
+✓ Liskov Substitution (LSP)
+   - Any SplitStrategy is interchangeable inside ExpenseManager.addExpense().
+   - Any GroupObserver is interchangeable inside Group.notifyObservers().
+
+✓ Interface Segregation (ISP)
+   - SplitStrategy  → 1 method  (calculateShares).
+   - GroupObserver  → 1 method  (onExpenseAdded).
+
+✓ Dependency Inversion (DIP)
+   - ExpenseManager depends on SplitStrategy (interface), not concrete strategies.
+   - Group depends on GroupObserver (interface), not concrete observers.
+
+
+KEY TEACHING POINTS
+─────────────────────────────────────────────────────────────────────────────
+1. Strategy makes the split algorithm a first-class pluggable object.
+   Swapping from equal to percentage split = change one method call at call site.
+
+2. Factory decouples object creation from usage.
+   The rest of the codebase never says `new EqualSplitStrategy()`.
+
+3. Observer gives loose coupling between Group and notifications.
+   Group doesn't know if there are 0 or 10 channels — it just fires.
+
+4. Singleton gives one authoritative manager without a global variable.
+   All groups and users live in one place, making balance queries consistent.
+
+5. Patterns compose naturally: Manager calls Factory for Strategy,
+   then Group fires Observer — four patterns in one addExpense() call.
+
+
+VALIDATION OWNERSHIP  (who guards what)
+─────────────────────────────────────────────────────────────────────────────
+   User constructor          → non-blank userId / name / email.
+   Group constructor         → non-blank groupId / name.
+   Group.addMember/Observer  → non-null user / observer.
+   Expense constructor       → non-blank fields, amount > 0, non-empty shares.
+   EqualSplitStrategy        → group has ≥ 1 member.
+   ExactSplitStrategy        → non-null map, shares sum to amount (±0.01).
+   PercentageSplitStrategy   → non-null map, percentages sum to 100 (±0.01).
+   ExpenseManager.addExpense → non-null group/strategy/payer + payer IS-A
+                               member of the group + group has members.
+
+   Cross-object checks (payer ∈ group, group has members) belong in
+   ExpenseManager because no single domain class can see both sides.
+   Per-field invariants belong in the domain class that owns the field.
+   All checks throw IllegalArgumentException with an actionable message.
+

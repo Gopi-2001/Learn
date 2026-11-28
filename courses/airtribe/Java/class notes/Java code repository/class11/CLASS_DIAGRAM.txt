@@ -1,0 +1,321 @@
+CLASS DIAGRAM — BookMyShow Movie Ticket Booking  (extended scope, ~75-90 min)
+================================================================
+
+LEGEND:  △  = inheritance (extends)        ◇  = aggregation (has-a, weak)
+         ▲  = realization  (implements)    ◆  = composition  (has-a, strong)
+         ─→ = uses / dependency            ──◇ = held by reference (collection)
+
+
+1.  STRATEGY  PATTERN  ─  Payment
+─────────────────────────────────────────────────────────────────────────────
+
+    ┌────────────────────────────────────┐
+    │         PaymentStrategy            │   (interface)
+    ├────────────────────────────────────┤
+    │ + pay(amount : double) : boolean   │
+    │ + getMethodName() : String         │
+    └────────────────────────────────────┘
+                       ▲
+              ┌────────┴────────┐
+              │                 │
+       ┌──────────────┐  ┌────────────────────┐
+       │     Upi      │  │    CreditCard      │
+       │  Payment     │  │     Payment        │
+       │  Strategy    │  │     Strategy       │
+       ├──────────────┤  ├────────────────────┤
+       │ - upiId      │  │ - holderName       │
+       │              │  │ - cardNumber       │
+       └──────────────┘  └────────────────────┘
+
+    Booking holds a PaymentStrategy and just calls pay() — no if/else.
+    Adding NetBanking later  =  one new class. Booking unchanged. (OCP)
+
+
+2.  OBSERVER  PATTERN  ─  Notifications
+─────────────────────────────────────────────────────────────────────────────
+
+    ┌──────────────────────────────────┐
+    │            Booking               │  (Subject)
+    ├──────────────────────────────────┤
+    │ - status : BookingStatus         │
+    │ - observers : List<              │ ──◇ many
+    │       BookingObserver>           │
+    ├──────────────────────────────────┤
+    │ + addObserver(o)                 │
+    │ + removeObserver(o)              │
+    │ + setStatus(s)                   │ ── triggers notifyObservers()
+    │ - notifyObservers()              │
+    └──────────────────────────────────┘
+                       │ notifies
+                       ▼
+    ┌──────────────────────────────────┐
+    │       BookingObserver            │  (interface)
+    ├──────────────────────────────────┤
+    │ + update(b : Booking)            │
+    └──────────────────────────────────┘
+                       ▲
+              ┌────────┴────────┐
+              │                 │
+       ┌──────────────┐  ┌──────────────┐
+       │    Email     │  │     Sms      │
+       │   Notifier   │  │   Notifier   │
+       └──────────────┘  └──────────────┘
+
+    Each notifier owns ONE channel (SRP).
+    Booking has no idea who its listeners are (DIP). Push-based update.
+
+
+3.  DECORATOR  PATTERN  ─  Booking Add-ons
+─────────────────────────────────────────────────────────────────────────────
+
+    ┌──────────────────────────┐
+    │      BookableItem        │  (interface — Component)
+    ├──────────────────────────┤
+    │ + getPrice()    : double │
+    │ + getDescription() :     │
+    │   String                 │
+    │ + getSeats() :           │
+    │   List<Seat>             │
+    └──────────────────────────┘
+                  ▲
+         ┌────────┴───────────────────────┐
+         │                                │
+  ┌─────────────────┐         ┌──────────────────────────┐
+  │ BasicBooking    │         │ BookingExtraDecorator    │ (abstract Decorator)
+  │     Item        │         ├──────────────────────────┤
+  ├─────────────────┤         │ - wrapped : BookableItem │ ◆──┐
+  │ - seats         │         ├──────────────────────────┤    │ wraps
+  │   : List<Seat>  │         │ + getPrice()  abstract   │    │
+  ├─────────────────┤         │ + getDescription() abst. │    │
+  │ + getPrice()    │         │ + getSeats() -> wrapped. │    │
+  │ + getDescription│         │   getSeats()  (concrete) │    │
+  │ + getSeats()    │         └──────────────────────────┘    │
+  └─────────────────┘                       △                 │
+                                             │                 │
+                                  ┌─────────┴─────────┐       │
+                                  │                   │       │
+                          ┌──────────────┐    ┌──────────────┐│
+                          │ SnackCombo   │    │   Parking    ││
+                          │    Extra     │    │    Extra     ││
+                          │  +Rs. 350    │    │   +Rs.  60   ││
+                          └──────────────┘    └──────────────┘│
+                                                              │
+                          (any extra wraps a BookableItem ────┘
+                           and adds its price + description)
+
+    Stacking example  (each wrap adds to price + description):
+        BookableItem item = new BasicBookingItem(seats);   // Rs. 700
+        item = new SnackComboExtra(item);                  // Rs. 1050
+        item = new ParkingExtra(item);                     // Rs. 1110
+
+    Without Decorator: 4 combos = 4 subclasses.
+    With    Decorator: 4 combos = 0 new classes (just stack at runtime).
+
+
+4.  HOW THE PIECES FIT TOGETHER
+─────────────────────────────────────────────────────────────────────────────
+
+    Movie ──◆─── Show ◆── allSeats : List<Seat>        (fixed layout)
+                  │    ◆── bookedSeats : Set<Seat>      (mutable, guarded)
+                  │    ◆── seatLock : Object            (private monitor)
+                  │
+                  │ used by
+                  ▼
+    ┌──────────────────────────────────────────────────────┐
+    │                       Booking                        │
+    ├──────────────────────────────────────────────────────┤
+    │ - bookingId    : String                              │
+    │ - userName     : String                              │
+    │ - show         : Show                                │
+    │ - item         : BookableItem  ◆──── DECORATOR stack │
+    │ - payment      : PaymentStrategy ◆── STRATEGY        │
+    │ - status       : BookingStatus                       │
+    │ - observers    : List<BookingObserver> ──◇ OBSERVER  │
+    └──────────────────────────────────────────────────────┘
+                  │  driven by
+                  ▼
+    ┌────────────────────────────────────────────────────────────┐
+    │                       BookingManager                        │
+    ├────────────────────────────────────────────────────────────┤
+    │ + process(booking)                                          │
+    │     1. seats   = booking.item.getSeats()   ─── DECORATOR    │
+    │                                                (pass-through)│
+    │     2. ok      = show.reserveSeats(seats)  ─── seat inventory│
+    │        if !ok  -> setStatus(SEATS_UNAVAILABLE); return       │
+    │                                                (payment SKIPPED)│
+    │     3. amount  = booking.getTotalAmount()                   │
+    │     4. paid    = booking.payment.pay(amount)  ─── STRATEGY  │
+    │     5. if paid -> setStatus(CONFIRMED)        ─── OBSERVER fires│
+    │        else    -> show.releaseSeats(seats);                 │
+    │                   setStatus(FAILED)           ─── OBSERVER fires│
+    └────────────────────────────────────────────────────────────┘
+
+    Notice the ORDER: reserve seats BEFORE charging money. If we paid first
+    and reserved second, a declined-then-retried race could charge a card
+    for a seat that's no longer available. Reserve-then-pay, with a release
+    on failure, keeps "money moved" and "seat held" from ever disagreeing.
+
+
+4a.  SEAT INVENTORY + CONCURRENCY SAFETY  (NOT a GoF pattern)
+─────────────────────────────────────────────────────────────────────────────
+    Everything above (Strategy / Observer / Decorator) is about swapping
+    BEHAVIOUR without editing existing classes. Seat booking is a different
+    kind of problem: SHARED, MUTABLE STATE (which seats are booked) that
+    more than one caller can touch AT THE SAME TIME. Don't call this a
+    pattern in an exam answer — it's ordinary Java concurrency hygiene
+    (a "monitor" / mutual-exclusion lock), and mislabeling it will cost you
+    marks. The value here is the THINKING PROCESS, which transfers to any
+    "two people can act on the same row of data at once" problem you'll
+    meet later (bank balances, inventory counts, rate limiters, etc).
+
+    THE THINKING PROCESS  (work through these questions, in this order)
+    ───────────────────────────────────────────────────────────────────
+    Q1. What is the shared mutable resource, and who owns it?
+        -> The set of booked seats for a Show. It must be owned by Show
+           itself (not by Booking, not by BookingManager) because Show is
+           the one long-lived object every booking for that showing shares.
+           If each Booking kept its own idea of "is this seat free?" there
+           would be nothing to actually coordinate between them.
+
+    Q2. Where exactly is the race window?
+        -> Booking a seat is really two steps: "is it free?" (read) then
+           "mark it booked" (write). The bug lives in the GAP between those
+           two steps — this is called a check-then-act / TOCTOU race:
+
+               Thread A (Alice)              Thread B (Eve)
+               ────────────────────          ────────────────────
+               read: is A5 booked? NO
+                                             read: is A5 booked? NO
+               write: mark A5 booked
+                                             write: mark A5 booked
+               -> both threads now believe THEY hold seat A5. Two tickets
+                  sold for one seat.
+
+           This is invisible in a normal single-threaded demo run — it only
+           shows up under real concurrent load, which is exactly why "it
+           worked when I tested it" is not proof it's safe.
+
+    Q3. What is the smallest unit of work that must be ATOMIC (indivisible)?
+        -> "Check every seat in this request is free, AND mark them all
+           booked" — as ONE step, for the WHOLE list, not seat-by-seat.
+           If we locked per-seat, a 2-seat booking could grab seat #1, lose
+           the race for seat #2, and leave #1 booked with no ticket issued
+           for it. So the boundary is: one synchronized block per
+           reserveSeats(List<Seat>) call, covering the entire check + the
+           entire write.
+
+    Q4. What do we lock ON, and how narrowly?
+        -> A dedicated `private final Object seatLock` field on Show — not
+           `synchronized` on the whole method (which locks `this`, exposing
+           Show's monitor to any external code that might also synchronize
+           on the Show instance for an unrelated reason) and not some
+           global/shared lock (which would block bookings for DIFFERENT
+           shows from running concurrently, killing performance for no
+           safety benefit). Lock scope should match resource scope exactly:
+           one Show, one lock, guarding only that Show's seat set.
+
+    Q5. Does EVERY access path go through the lock — reads included?
+        -> Yes: getAvailableSeats() also synchronizes on seatLock, even
+           though it only reads. A common bug is guarding writes but
+           leaving reads unsynchronized "because reads can't corrupt
+           anything" — but an unsynchronized read can still return a
+           torn/half-updated view while a write is in progress, or simply
+           a stale view that's about to be invalidated. If a resource has a
+           lock, every access to it — read or write — takes that lock.
+
+    Q6. What happens if a LATER step fails after the resource was already
+        claimed?
+        -> Reserving seats and taking payment are two separate steps that
+           can each fail independently. If payment is declined AFTER seats
+           were reserved, those seats must be released (Show.releaseSeats)
+           or they're stuck "booked" forever with no paid ticket behind
+           them — a slow leak of inventory. Any time you "hold" a shared
+           resource before a step that can fail, plan the rollback for that
+           failure up front, not as an afterthought.
+
+    Q7. How do you actually PROVE the fix works, instead of assuming it?
+        -> Write a test that forces contention on purpose: two threads,
+           held at a starting line (CountDownLatch) so they hit
+           reserveSeats() for the SAME seat as close to simultaneously as
+           the JVM allows, then released together. Run it — correctness
+           should NOT depend on which thread happens to run first; exactly
+           one booking must end CONFIRMED and the other SEATS_UNAVAILABLE,
+           every single time. (See BookMyShowApp SCENARIO 3.) A single
+           happy-path run proves nothing about concurrency — you have to
+           go looking for the race, not wait for it to show up in prod.
+
+    THE RESULTING GUARD (what Show actually does)
+    ───────────────────────────────────────────────────────────────────
+        reserveSeats(seats):
+            synchronized (seatLock) {            <- Q3/Q4: one lock,
+                for seat in seats:                   one atomic block
+                    if bookedSeats.contains(seat):
+                        return false              <- nobody's state changed
+                bookedSeats.addAll(seats)          <- all-or-nothing
+                return true
+            }
+
+    Because the "is it free?" loop and the "mark it booked" write live
+    inside the SAME synchronized block, no second thread can slip in
+    between them — Q2's gap is closed. Whichever thread's synchronized
+    block runs first wins the seat; the other sees it already in
+    bookedSeats and correctly reports failure.
+
+
+5.  COMPLETE FLOW IN ONE LOOK
+─────────────────────────────────────────────────────────────────────────────
+
+   1. new BasicBookingItem(seats)                 .....  DECORATOR (component)
+   2. wrap with SnackCombo / Parking              .....  DECORATOR (extras)
+   3. new Booking(..., item, paymentStrategy)     .....  STRATEGY plugged in
+   4. booking.addObserver(...)                    .....  OBSERVER registered
+   5. new BookingManager().process(booking)
+        ├─ seats = booking.item.getSeats()        .....  DECORATOR pass-through
+        ├─ show.reserveSeats(seats)                .....  seat inventory (atomic)
+        │    └─ fails -> setStatus(SEATS_UNAVAILABLE); STOP, no payment
+        ├─ booking.payment.pay(total)              .....  STRATEGY runs
+        └─ paid  -> setStatus(CONFIRMED)           .....  OBSERVER notified
+           !paid -> show.releaseSeats(seats);
+                    setStatus(FAILED)              .....  OBSERVER notified
+
+
+DESIGN PRINCIPLES DEMONSTRATED
+─────────────────────────────────────────────────────────────────────────────
+
+✓ Single Responsibility (SRP)
+   - Each notifier owns ONE channel.
+   - Each strategy owns ONE payment method.
+   - Each decorator adds ONE extra.
+   - Show owns seat inventory; BookingManager owns lifecycle orchestration;
+     neither one reaches into the other's job.
+
+✓ Open/Closed (OCP)
+   - New payment / channel / extra  =  new class. Booking never changes.
+
+✓ Liskov Substitution (LSP)
+   - Any decorator IS-A BookableItem and is interchangeable.
+   - Any strategy / observer is interchangeable for its interface.
+
+✓ Interface Segregation (ISP)
+   - BookableItem    -> 3 methods (price, description, seats) — every
+     implementer genuinely needs all three; adding getSeats() didn't force
+     any class to implement something irrelevant to it.
+   - PaymentStrategy -> 2 methods.
+   - BookingObserver -> 1 method.
+
+✓ Dependency Inversion (DIP)
+   - Booking depends on PaymentStrategy / BookingObserver / BookableItem
+     — never on the concrete classes.
+
+
+KEY TEACHING POINTS
+─────────────────────────────────────────────────────────────────────────────
+1. Decorator stacks freely  → any combination of extras works without N×M
+                              classes.
+2. Strategy makes a behaviour pluggable  → new payment without touching
+                                          Booking.
+3. Observer is push-based loose coupling → Booking doesn't know its listeners.
+4. Shared mutable state needs its own discipline, separate from the GoF
+   trio above → find the resource, find the check-then-act gap, pick the
+   smallest correct atomic boundary, lock narrowly, guard reads too, plan
+   the rollback, then prove it with a real concurrent test (section 4a).
