@@ -1,0 +1,18 @@
+Carlos Mendez
+Machine Learning Engineer | carlos.mendez@example.com | Madrid, Spain
+
+SUMMARY
+ML engineer focused on deploying NLP models to production.
+
+EXPERIENCE
+ML Engineer, LinguaTech (2020 - Present)
+- Fine-tuned transformer models in Python with PyTorch for text classification
+- Deployed models using Docker and Kubernetes; wrote Python tooling for monitoring
+Research Assistant, Universidad Politecnica (2018 - 2020)
+- Published two papers on sentiment analysis
+
+SKILLS
+Python, PyTorch, Hugging Face, Docker, Kubernetes, MLflow
+
+EDUCATION
+M.S. Artificial Intelligence, Universidad Politecnica de Madrid (2018)
