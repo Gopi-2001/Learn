@@ -1,0 +1,18 @@
+Alice Johnson
+Java Developer | alice.johnson@example.com | Seattle, WA
+
+SUMMARY
+Enterprise Java developer with 7 years of experience in banking software.
+
+EXPERIENCE
+Lead Developer, FinSecure (2019 - Present)
+- Designed Spring Boot services handling payment processing
+- Led a team of 5 engineers and introduced code review practices
+Java Developer, BankTech (2016 - 2019)
+- Maintained legacy J2EE applications and migrated them to microservices
+
+SKILLS
+Java, Spring Boot, Hibernate, Kafka, Oracle, Maven
+
+EDUCATION
+B.S. Information Systems, University of Washington (2016)
