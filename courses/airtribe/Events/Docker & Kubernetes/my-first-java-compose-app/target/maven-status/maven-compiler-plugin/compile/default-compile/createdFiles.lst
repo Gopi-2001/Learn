@@ -1,0 +1,4 @@
+com\example\compose\repository\VisitRepository.class
+com\example\compose\controller\VisitController.class
+com\example\compose\model\Visit.class
+com\example\compose\ComposeApp.class

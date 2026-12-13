@@ -1,4 +1,4 @@
-package class2.s2_compilation_bytecode;
+//package class2.s2_compilation_bytecode;
 
 /**
  * CompilationDemo — Understanding the Java compilation process.
