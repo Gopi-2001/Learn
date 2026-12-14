@@ -1,0 +1,24 @@
+name: RAG evals
+
+on:
+  pull_request:
+    paths:
+      - "courses/airtribe/AI Engineering/Company-Q-and-A-RAG/**"
+  workflow_dispatch:
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    env:
+      COHERE_API_KEY: ${{ secrets.COHERE_API_KEY }}
+    defaults:
+      run:
+        working-directory: "courses/airtribe/AI Engineering/Company-Q-and-A-RAG"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - run: python rag_pipeline.py ingest
+      - run: python evals/run_evals.py

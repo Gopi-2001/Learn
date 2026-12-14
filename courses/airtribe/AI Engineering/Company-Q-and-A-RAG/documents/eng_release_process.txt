@@ -1,0 +1,14 @@
+Release Process
+
+1. Schedule
+
+Production releases happen every second Tuesday. Feature freeze starts on the Thursday before the release.
+
+2. Canary
+
+Each release first goes to a canary group of 5% of traffic for 2 hours.
+
+3. Rollback
+
+Roll back immediately if the error rate in the canary is above 1%.
+
