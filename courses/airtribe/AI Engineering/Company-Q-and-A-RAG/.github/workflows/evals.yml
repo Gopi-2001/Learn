@@ -1,0 +1,48 @@
+# GitHub Action: runs the RAG eval suite on every pull request.
+# The build FAILS (red cross) when a metric is below its threshold or when one permission leak is found.
+name: RAG evals
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    env:
+      COHERE_API_KEY: ${{ secrets.COHERE_API_KEY }}   # set in GitHub: Settings > Secrets and variables > Actions
+
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check that the API key secret exists
+        run: |
+          if [ -z "$COHERE_API_KEY" ]; then
+            echo "COHERE_API_KEY secret is missing. Add it in Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
+      - name: Install libraries
+        run: pip install -r requirements.txt
+
+      - name: Ingest the documents (build the index)
+        run: python rag_pipeline.py ingest
+
+      - name: Run the eval suite
+        run: python evals/run_evals.py
+
+      - name: Save the results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-results
+          path: |
+            evals/results/
+            traces/
