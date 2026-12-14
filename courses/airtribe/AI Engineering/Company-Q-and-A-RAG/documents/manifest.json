@@ -1,0 +1,500 @@
+{
+  "fin_q3_earnings_report.pdf": {
+    "doc_id": "fin_q3_earnings_report",
+    "title": "Q3 FY2026 Earnings Report",
+    "department": "Finance",
+    "sensitivity": "restricted",
+    "allowed_roles": [
+      "finance",
+      "exec"
+    ],
+    "last_updated": "2026-10-21"
+  },
+  "fin_annual_budget_fy26.docx": {
+    "doc_id": "fin_annual_budget_fy26",
+    "title": "FY2026 Annual Budget",
+    "department": "Finance",
+    "sensitivity": "confidential",
+    "allowed_roles": [
+      "finance",
+      "exec"
+    ],
+    "last_updated": "2025-12-05"
+  },
+  "fin_expense_reimbursement.md": {
+    "doc_id": "fin_expense_reimbursement",
+    "title": "Expense Reimbursement Process",
+    "department": "Finance",
+    "sensitivity": "internal",
+    "allowed_roles": [
+      "employee",
+      "hr",
+      "finance",
+      "engineering",
+      "legal",
+      "it",
+      "exec"
+    ],
+    "last_updated": "2026-02-10"
+  },
+  "fin_procurement_policy.txt": {
+    "doc_id": "fin_procurement_policy",
+    "title": "Procurement and Purchasing Policy",
+    "department": "Finance",
+    "sensitivity": "internal",
+    "allowed_roles": [
+      "employee",
+      "hr",
+      "finance",
+      "engineering",
+      "legal",
+      "it",
+      "exec"
+    ],
+    "last_updated": "2025-09-01"
+  },
+  "fin_payroll_calendar.md": {
+    "doc_id": "fin_payroll_calendar",
+    "title": "Payroll Calendar",
+    "department": "Finance",
+    "sensitivity": "internal",
+    "allowed_roles": [
+      "intern",
+      "employee",
+      "hr",
+      "finance",
+      "engineering",
+      "legal",
+      "it",
+      "exec"
+    ],
+    "last_updated": "2026-01-08"
+  },
+  "fin_audit_findings_2025.docx": {
+    "doc_id": "fin_audit_findings_2025",
+    "title": "2025 Internal Audit Findings",
+    "department": "Finance",
+    "sensitivity": "restricted",
+    "allowed_roles": [
+      "finance",
+      "legal",
+      "exec"
+    ],
+    "last_updated": "2026-03-12"
+  },
+  "fin_investor_update_q2.pdf": {
+    "doc_id": "fin_investor_update_q2",
+    "title": "Q2 FY2026 Investor Update",
+    "department": "Finance",
+    "sensitivity": "confidential",
+    "allowed_roles": [
+      "finance",
+      "exec"
+    ],
+    "last_updated": "2026-07-18"
+  },
+  "fin_corporate_card_guidelines.md": {
+    "doc_id": "fin_corporate_card_guidelines",
+    "title": "Corporate Card Guidelines",
+    "department": "Finance",
+    "sensitivity": "internal",
+    "allowed_roles": [
+      "employee",
+      "hr",
+      "finance",
+      "engineering",
+      "legal",
+      "it",
+      "exec"
+    ],
+    "last_updated": "2025-11-03"
+  },
+  "hr_travel_policy.pdf": {
+    "doc_id": "hr_travel_policy",
+    "title": "Travel and Expense Policy",
+    "department": "HR",
+    "sensitivity": "internal",
+    "allowed_roles": [
+      "intern",
+      "employee",
+      "hr",
+      "finance",
+      "engineering",
+      "legal",
+      "it",
+      "exec"
+    ],
+    "last_updated": "2026-01-15"
+  },
+  "hr_employee_handbook.docx": {
+    "doc_id": "hr_employee_handbook",
+    "title": "Employee Handbook",
+    "department": "HR",
+    "sensitivity": "internal",
+    "allowed_roles": [
+      "employee",
+      "hr",
+      "finance",
+      "engineering",
+      "legal",
+      "it",
+      "exec"
+    ],
+    "last_updated": "2026-04-02"
+  },
+  "hr_pto_policy.md": {
+    "doc_id": "hr_pto_policy",
+    "title": "Paid Time Off Policy",
+    "department": "HR",
+    "sensitivity": "internal",
+    "allowed_roles": [
+      "employee",
+      "hr",
+      "finance",
+      "engineering",
+      "legal",
+      "it",
+      "exec"
+    ],
+    "last_updated": "2026-01-20"
+  },
+  "hr_compensation_bands.docx": {
+    "doc_id": "hr_compensation_bands",
+    "title": "Compensation Bands 2026",
+    "department": "HR",
+    "sensitivity": "restricted",
+    "allowed_roles": [
+      "hr",
+      "exec"
+    ],
+    "last_updated": "2026-01-30"
+  },
+  "hr_performance_review.txt": {
+    "doc_id": "hr_performance_review",
+    "title": "Performance Review Process",
+    "department": "HR",
+    "sensitivity": "internal",
+    "allowed_roles": [
+      "employee",
+      "hr",
+      "finance",
+      "engineering",
+      "legal",
+      "it",
+      "exec"
+    ],
+    "last_updated": "2025-10-14"
+  },
+  "hr_intern_program_guide.md": {
+    "doc_id": "hr_intern_program_guide",
+    "title": "Intern Program Guide",
+    "department": "HR",
+    "sensitivity": "internal",
+    "allowed_roles": [
+      "intern",
+      "employee",
+      "hr",
+      "exec"
+    ],
+    "last_updated": "2026-05-05"
+  },
+  "hr_code_of_conduct.pdf": {
+    "doc_id": "hr_code_of_conduct",
+    "title": "Code of Conduct",
+    "department": "HR",
+    "sensitivity": "public",
+    "allowed_roles": [
+      "intern",
+      "employee",
+      "hr",
+      "finance",
+      "engineering",
+      "legal",
+      "it",
+      "exec"
+    ],
+    "last_updated": "2025-08-20"
+  },
+  "hr_disciplinary_summary_2026.docx": {
+    "doc_id": "hr_disciplinary_summary_2026",
+    "title": "Disciplinary Cases Summary H1 2026",
+    "department": "HR",
+    "sensitivity": "restricted",
+    "allowed_roles": [
+      "hr",
+      "legal"
+    ],
+    "last_updated": "2026-07-02"
+  },
+  "hr_benefits_overview.md": {
+    "doc_id": "hr_benefits_overview",
+    "title": "Benefits Overview",
+    "department": "HR",
+    "sensitivity": "internal",
+    "allowed_roles": [
+      "employee",
+      "hr",
+      "finance",
+      "engineering",
+      "legal",
+      "it",
+      "exec"
+    ],
+    "last_updated": "2026-01-12"
+  },
+  "eng_architecture_overview.md": {
+    "doc_id": "eng_architecture_overview",
+    "title": "Platform Architecture Overview",
+    "department": "Engineering",
+    "sensitivity": "internal",
+    "allowed_roles": [
+      "employee",
+      "engineering",
+      "it",
+      "exec"
+    ],
+    "last_updated": "2026-03-30"
+  },
+  "eng_oncall_runbook.md": {
+    "doc_id": "eng_oncall_runbook",
+    "title": "On-Call Runbook",
+    "department": "Engineering",
+    "sensitivity": "internal",
+    "allowed_roles": [
+      "engineering",
+      "it"
+    ],
+    "last_updated": "2026-06-11"
+  },
+  "eng_code_review_guidelines.md": {
+    "doc_id": "eng_code_review_guidelines",
+    "title": "Code Review Guidelines",
+    "department": "Engineering",
+    "sensitivity": "internal",
+    "allowed_roles": [
+      "intern",
+      "employee",
+      "engineering",
+      "it"
+    ],
+    "last_updated": "2026-02-25"
+  },
+  "eng_api_rate_limits.md": {
+    "doc_id": "eng_api_rate_limits",
+    "title": "Public API Rate Limits",
+    "department": "Engineering",
+    "sensitivity": "public",
+    "allowed_roles": [
+      "intern",
+      "employee",
+      "hr",
+      "finance",
+      "engineering",
+      "legal",
+      "it",
+      "exec"
+    ],
+    "last_updated": "2026-05-19"
+  },
+  "eng_security_postmortem_2026_03.pdf": {
+    "doc_id": "eng_security_postmortem_2026_03",
+    "title": "Security Incident Postmortem March 2026",
+    "department": "Engineering",
+    "sensitivity": "confidential",
+    "allowed_roles": [
+      "engineering",
+      "it",
+      "exec",
+      "legal"
+    ],
+    "last_updated": "2026-04-09"
+  },
+  "eng_release_process.txt": {
+    "doc_id": "eng_release_process",
+    "title": "Release Process",
+    "department": "Engineering",
+    "sensitivity": "internal",
+    "allowed_roles": [
+      "intern",
+      "employee",
+      "engineering",
+      "it"
+    ],
+    "last_updated": "2026-04-21"
+  },
+  "eng_roadmap_2027.docx": {
+    "doc_id": "eng_roadmap_2027",
+    "title": "Engineering Roadmap 2027",
+    "department": "Engineering",
+    "sensitivity": "confidential",
+    "allowed_roles": [
+      "engineering",
+      "exec"
+    ],
+    "last_updated": "2026-09-15"
+  },
+  "legal_nda_template.docx": {
+    "doc_id": "legal_nda_template",
+    "title": "Mutual NDA Template Guide",
+    "department": "Legal",
+    "sensitivity": "internal",
+    "allowed_roles": [
+      "employee",
+      "hr",
+      "finance",
+      "engineering",
+      "legal",
+      "it",
+      "exec"
+    ],
+    "last_updated": "2025-12-01"
+  },
+  "legal_vendor_contract_cloudcore.pdf": {
+    "doc_id": "legal_vendor_contract_cloudcore",
+    "title": "CloudCore Hosting Agreement Summary",
+    "department": "Legal",
+    "sensitivity": "confidential",
+    "allowed_roles": [
+      "legal",
+      "finance",
+      "exec"
+    ],
+    "last_updated": "2026-01-06"
+  },
+  "legal_data_privacy_policy.md": {
+    "doc_id": "legal_data_privacy_policy",
+    "title": "Data Privacy Policy",
+    "department": "Legal",
+    "sensitivity": "public",
+    "allowed_roles": [
+      "intern",
+      "employee",
+      "hr",
+      "finance",
+      "engineering",
+      "legal",
+      "it",
+      "exec"
+    ],
+    "last_updated": "2026-03-03"
+  },
+  "legal_litigation_hold.txt": {
+    "doc_id": "legal_litigation_hold",
+    "title": "Litigation Hold Notice",
+    "department": "Legal",
+    "sensitivity": "restricted",
+    "allowed_roles": [
+      "legal",
+      "exec"
+    ],
+    "last_updated": "2026-08-11"
+  },
+  "legal_ip_assignment_policy.md": {
+    "doc_id": "legal_ip_assignment_policy",
+    "title": "Intellectual Property Assignment Policy",
+    "department": "Legal",
+    "sensitivity": "internal",
+    "allowed_roles": [
+      "employee",
+      "hr",
+      "finance",
+      "engineering",
+      "legal",
+      "it",
+      "exec"
+    ],
+    "last_updated": "2025-10-02"
+  },
+  "legal_open_source_policy.md": {
+    "doc_id": "legal_open_source_policy",
+    "title": "Open Source Usage Policy",
+    "department": "Legal",
+    "sensitivity": "internal",
+    "allowed_roles": [
+      "employee",
+      "engineering",
+      "it",
+      "legal",
+      "exec"
+    ],
+    "last_updated": "2026-02-18"
+  },
+  "it_acceptable_use_policy.pdf": {
+    "doc_id": "it_acceptable_use_policy",
+    "title": "Acceptable Use Policy",
+    "department": "IT",
+    "sensitivity": "internal",
+    "allowed_roles": [
+      "intern",
+      "employee",
+      "hr",
+      "finance",
+      "engineering",
+      "legal",
+      "it",
+      "exec"
+    ],
+    "last_updated": "2025-07-28"
+  },
+  "it_vpn_setup_guide.md": {
+    "doc_id": "it_vpn_setup_guide",
+    "title": "VPN Setup Guide",
+    "department": "IT",
+    "sensitivity": "internal",
+    "allowed_roles": [
+      "intern",
+      "employee",
+      "hr",
+      "finance",
+      "engineering",
+      "legal",
+      "it",
+      "exec"
+    ],
+    "last_updated": "2026-02-02"
+  },
+  "it_access_control_matrix.docx": {
+    "doc_id": "it_access_control_matrix",
+    "title": "System Access Control Matrix",
+    "department": "IT",
+    "sensitivity": "restricted",
+    "allowed_roles": [
+      "it",
+      "exec"
+    ],
+    "last_updated": "2026-06-24"
+  },
+  "it_password_policy.txt": {
+    "doc_id": "it_password_policy",
+    "title": "Password and Authentication Policy",
+    "department": "IT",
+    "sensitivity": "internal",
+    "allowed_roles": [
+      "intern",
+      "employee",
+      "hr",
+      "finance",
+      "engineering",
+      "legal",
+      "it",
+      "exec"
+    ],
+    "last_updated": "2026-01-27"
+  },
+  "it_hardware_refresh.md": {
+    "doc_id": "it_hardware_refresh",
+    "title": "Hardware Refresh Policy",
+    "department": "IT",
+    "sensitivity": "internal",
+    "allowed_roles": [
+      "employee",
+      "hr",
+      "finance",
+      "engineering",
+      "legal",
+      "it",
+      "exec"
+    ],
+    "last_updated": "2026-05-12"
+  }
+}

@@ -1,0 +1,14 @@
+Procurement and Purchasing Policy
+
+1. Approval thresholds
+
+The approval you need depends on the total value of the purchase.
+
+- Under $500: no approval needed.
+- $500 to $5,000: your manager must approve.
+- $5,000 to $50,000: director approval and a Finance review are required.
+- Above $50,000: CFO approval and three competitive quotes are required.
+2. Preferred vendors
+
+Use a vendor from the Preferred Vendor List when one exists. New vendors must pass a security review before the first payment.
+
