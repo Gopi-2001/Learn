@@ -1,14 +1,290 @@
-gate
-.idea/
-.vscode/
-node_modules/
-dist/
-build/
+# =============================================================================
+# .gitignore  (Python, Java, JavaScript/Node, editors, operating systems, secrets)
+# A .gitignore hides GENERATED, PRIVATE and TEMPORARY files. Your own source code
+# (.py, .java, .js ...) must NOT be ignored, or it would never reach GitHub.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Secrets and private settings  (never upload these)
+# -----------------------------------------------------------------------------
 .env
-.DS_Store
+.env.*
+!.env.example
+*.env
+secrets.json
+secrets.yml
+secrets.yaml
+credentials.json
+service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa
+id_rsa.pub
+id_ed25519
+id_ed25519.pub
+.npmrc
+.pypirc
+.netrc
+
+# -----------------------------------------------------------------------------
+# This RAG project: databases, traces, results, models
+# -----------------------------------------------------------------------------
+chroma_db/
+chroma_experiments*/
+chroma_experiments2/
+traces/
+evals/results/
+*.sqlite3
+*.faiss
+*.pkl
+*.pickle
+
+# -----------------------------------------------------------------------------
+# Python
+# -----------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+.eggs/
+build/
+dist/
+develop-eggs/
+downloads/
+eggs/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+MANIFEST
+pip-log.txt
+pip-delete-this-directory.txt
+
+# virtual environments
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.python-version
+
+# testing, coverage, type checkers, linters
+.pytest_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.cache/
+.hypothesis/
+nosetests.xml
+.mypy_cache/
+.dmypy.json
+.pyre/
+.pytype/
+.ruff_cache/
+
+# Jupyter notebooks
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+profile_default/
+ipython_config.py
+
+# Python tools and frameworks
+.pdm.toml
+__pypackages__/
+celerybeat-schedule
+celerybeat.pid
+instance/
+.webassets-cache
+.scrapy
+docs/_build/
+.spyderproject
+.spyproject
+.ropeproject
+
+# -----------------------------------------------------------------------------
+# Java (Maven, Gradle, Android)
+# -----------------------------------------------------------------------------
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+*.jmod
+hs_err_pid*
+replay_pid*
+target/
+out/
+bin/
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+.mvn/wrapper/maven-wrapper.jar
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+local.properties
+*.apk
+*.aab
+*.dex
+captures/
+.externalNativeBuild/
+.cxx/
+
+# -----------------------------------------------------------------------------
+# JavaScript / TypeScript / Node
+# -----------------------------------------------------------------------------
+node_modules/
+jspm_packages/
+bower_components/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+.pnpm-store/
+.yarn/cache
+.yarn/unplugged
+.yarn/install-state.gz
+.pnp.*
+*.tsbuildinfo
+.npm
+.eslintcache
+.stylelintcache
+.node_repl_history
+*.tgz
+
+# build output of web frameworks
+dist/
+.next/
+.nuxt/
+.svelte-kit/
+.angular/
+.parcel-cache/
+.cache/
+.turbo/
+.vercel/
+.netlify/
+.output/
+storybook-static/
+coverage/
+.nyc_output/
+lib-cov/
+
+# -----------------------------------------------------------------------------
+# Logs, temporary files, backups
+# -----------------------------------------------------------------------------
 *.log
-*.bak
+logs/
 *.tmp
+*.temp
+*.bak
+*.backup
 *.swp
 *.swo
-*.swn
+*~
+.#*
+\#*#
+*.orig
+*.rej
+*.pid
+*.seed
+*.pid.lock
+
+# -----------------------------------------------------------------------------
+# Editors and IDEs
+# -----------------------------------------------------------------------------
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+.history/
+
+# JetBrains (IntelliJ, PyCharm, WebStorm)
+.idea/
+*.iml
+*.iws
+*.ipr
+cmake-build-*/
+
+# Eclipse / NetBeans
+.classpath
+.project
+.settings/
+.metadata/
+nbproject/
+nbbuild/
+nbdist/
+
+# Vim / Emacs / Sublime
+*.sublime-workspace
+*.sublime-project
+.vim/
+tags
+
+# -----------------------------------------------------------------------------
+# Operating systems
+# -----------------------------------------------------------------------------
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Linux
+.directory
+.Trash-*
+.nfs*
+
+# -----------------------------------------------------------------------------
+# Archives, data dumps, big binary files (usually not source code)
+# -----------------------------------------------------------------------------
+*.zip
+*.rar
+*.7z
+*.tar
+*.tar.gz
+*.gz
+*.iso
+*.dmg
+*.exe
+*.dll
+*.dylib
+
+# -----------------------------------------------------------------------------
+# Docker and infrastructure
+# -----------------------------------------------------------------------------
+.docker/
+docker-compose.override.yml
+*.tfstate
+*.tfstate.*
+.terraform/
+crash.log
