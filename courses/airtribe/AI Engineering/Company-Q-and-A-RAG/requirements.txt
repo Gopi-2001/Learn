@@ -1,0 +1,18 @@
+cohere
+chromadb
+rank_bm25
+pypdf
+python-docx
+python-dotenv
+pydantic
+pandas
+numpy
+langchain-community
+langchain-text-splitters
+pypdf
+
+# only to regenerate the sample documents (make_documents/build_dataset.py)
+reportlab
+
+# only for the notebook
+jupyter
