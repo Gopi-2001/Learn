@@ -1,0 +1,18 @@
+Sara Lee
+UX Designer | sara.lee@example.com | Sydney, Australia
+
+SUMMARY
+UX designer with 5 years of experience in user research and product design.
+
+EXPERIENCE
+Senior UX Designer, AppStudio (2021 - Present)
+- Led redesign of a mobile banking app, increasing task completion by 22%
+- Ran usability studies and workshops with stakeholders
+UX Designer, CreativeHub (2018 - 2021)
+- Produced wireframes, prototypes and design systems in Figma
+
+SKILLS
+Figma, User Research, Prototyping, Wireframing, Accessibility
+
+EDUCATION
+B.Des. Interaction Design, University of Sydney (2018)
