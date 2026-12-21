@@ -1,0 +1,5 @@
+{
+    "workbench.editor.autoLockGroups": {
+        "vscode.markdown.editor": true
+    }
+}

@@ -1,0 +1,10 @@
+NOTE - Creating a Local Git Repository:
+1. Open terminal in your project folder: cd path/to/folder
+2. Initialize local Git:                 git init       (creates a hidden .git folder)
+3. Stage all files:                      git add .
+4. Save your first local snapshot:       git commit -m "Initial commit"
+
+Useful Local Commands:
+- git status          : See modified or untracked files
+- git log --oneline   : View your local commit history
+- .gitignore          : Add a file with this name to skip tracking build/temp files (e.g., target/, .env)

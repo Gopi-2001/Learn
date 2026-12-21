@@ -1,0 +1,12 @@
+NOTE - Running Maven Wrapper on Windows (mvnw.cmd):
+- Run from the project root folder (same directory as pom.xml).
+- In PowerShell use '.\mvnw.cmd <goal>' (in CMD, 'mvnw <goal>' works too).
+
+Common Goals:
+- .\mvnw.cmd clean                 : Deletes the target/ folder
+- .\mvnw.cmd compile               : Compiles source code
+- .\mvnw.cmd test                  : Runs unit tests
+- .\mvnw.cmd package               : Builds the JAR/WAR file in target/
+- .\mvnw.cmd clean install         : Cleans, builds, and saves artifact to local .m2 repo
+- .\mvnw.cmd spring-boot:run       : Starts the Spring Boot app directly
+- Add -DskipTests to any build/install command to skip running tests
