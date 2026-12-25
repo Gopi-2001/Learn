@@ -1,0 +1,9 @@
+Name: Olivia Reddy
+Current title: Frontend Developer
+Experience: 9 years
+Skills: Redux, Next.js, TypeScript, CSS, REST APIs, Figma
+Summary: Olivia Reddy is a Frontend Developer with 9 years of experience building products using Redux and Next.js.
+Work history:
+- Frontend Developer at Zoho (5 years): worked with Redux, TypeScript and Figma
+- Junior Frontend Developer at Infosys (4 years): built features using Next.js and CSS
+Education: B.Tech in Computer Science

@@ -1,0 +1,9 @@
+Name: Rahul Smith
+Current title: Data Scientist
+Experience: 4 years
+Skills: Pandas, Python, TensorFlow, scikit-learn, Tableau, Git, AWS
+Summary: Rahul Smith is a Data Scientist with 4 years of experience building products using Pandas and Python.
+Work history:
+- Data Scientist at Swiggy (2 years): worked with Pandas, TensorFlow and AWS
+- Junior Data Scientist at Swiggy (2 years): built features using Python and scikit-learn
+Education: B.Tech in Computer Science
