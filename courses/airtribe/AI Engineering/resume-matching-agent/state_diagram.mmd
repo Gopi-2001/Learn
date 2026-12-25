@@ -1,0 +1,41 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	parse_jd(parse_jd)
+	extract_requirements(extract_requirements)
+	search_resumes(search_resumes)
+	rank_candidates(rank_candidates)
+	generate_report(generate_report)
+	ask_feedback(ask_feedback)
+	understand_feedback(understand_feedback)
+	update_requirements(update_requirements)
+	compare_node(compare_node)
+	explain_node(explain_node)
+	interview_node(interview_node)
+	chat_node(chat_node)
+	__end__([<p>__end__</p>]):::last
+	__start__ -.-> parse_jd;
+	__start__ -.-> understand_feedback;
+	chat_node --> ask_feedback;
+	compare_node --> ask_feedback;
+	explain_node --> ask_feedback;
+	extract_requirements --> search_resumes;
+	generate_report --> ask_feedback;
+	interview_node --> ask_feedback;
+	parse_jd --> extract_requirements;
+	rank_candidates --> generate_report;
+	search_resumes --> rank_candidates;
+	understand_feedback -. &nbsp;chat&nbsp; .-> chat_node;
+	understand_feedback -. &nbsp;compare&nbsp; .-> compare_node;
+	understand_feedback -. &nbsp;explain&nbsp; .-> explain_node;
+	understand_feedback -. &nbsp;interview&nbsp; .-> interview_node;
+	understand_feedback -. &nbsp;refine&nbsp; .-> update_requirements;
+	update_requirements --> search_resumes;
+	ask_feedback --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

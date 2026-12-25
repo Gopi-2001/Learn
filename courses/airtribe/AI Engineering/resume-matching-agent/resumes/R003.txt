@@ -1,0 +1,9 @@
+Name: Carlos Singh
+Current title: Data Scientist
+Experience: 5 years
+Skills: Pandas, scikit-learn, Python, SQL, Tableau, Spark, AWS
+Summary: Carlos Singh is a Data Scientist with 5 years of experience building products using Pandas and scikit-learn.
+Work history:
+- Data Scientist at Zoho (3 years): worked with Pandas, Python and AWS
+- Junior Data Scientist at Infosys (2 years): built features using scikit-learn and SQL
+Education: B.Tech in Computer Science
